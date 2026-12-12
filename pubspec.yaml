@@ -1,0 +1,41 @@
+name: scrubfield
+description: Flutter number fields with draggable labels, arithmetic expressions, percentages, unit conversions and keyboard steps.
+version: 0.1.0
+homepage: https://github.com/focale-editor/scrubfield
+repository: https://github.com/focale-editor/scrubfield
+
+topics:
+  - input
+  - number
+  - editor
+  - desktop
+  - widgets
+
+screenshots:
+  - description: 'ScrubField package illustration. A numeric control with bidirectional drag arrows.'
+    path: screenshots/overview.png
+  - description: 'Width and opacity with a live preview and physical unit selector.'
+    path: screenshots/example.png
+
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.20.2
+  material_ui: ^1.13.0
+
+dev_dependencies:
+  checks: ^0.4.0
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  release: ^0.2.0
+
+release:
+  changelog:
+    header: '# 📰 ScrubField changelog'
+    defaultIgnoredTypes: ['test']
+    defaultIgnoredScopes: ['repo', 'docs', 'version', 'deps', 'tools']
