@@ -4,31 +4,35 @@
 
 # ScrubField
 
-ScrubField brings precise number entry to Flutter editors. Type `3 cm + 12 px`, drag the label for a live preview, or adjust the value with the arrow keys.
+ScrubField is a number field for Flutter editors, modeled on the inputs of design applications. Users can type arithmetic with units, such as `3 cm + 12 px`, drag the label to scrub the value, or nudge it with the arrow keys.
+
+The field separates live previews from committed values, so a whole drag or a typed expression becomes a single undo entry. Its expression parser is also available on its own through `tryEvaluateNumericExpression`.
 
 ![Width and opacity with a live preview and physical unit selector.](screenshots/example.png)
 
 ## Supported features
 
-- Bounded arithmetic with parentheses, percentages, scientific notation and localized decimals.
-- Caller-defined suffixes plus pixel, inch, centimeter, millimeter, point and pica conversions.
-- Separate preview, validity and commit callbacks for undoable edits.
-- Mixed values, min/max limits, error messages and a custom parser.
+- Expressions with parentheses, percentages and scientific notation, using the decimal separators and digits of the user's locale.
+- Unit suffixes converted into the displayed unit. Pixels, inches, centimeters, millimeters, points and picas are built in, and you can add your own.
+- Separate callbacks for previews, incomplete text and committed values.
+- Mixed values for multiple selections, minimum and maximum limits, error messages and a custom parser.
 
-## Getting started
+## Installation
+
+Add ScrubField to a Flutter project, together with `material_ui`, which provides the widgets used below:
 
 ```sh
 flutter pub add scrubfield material_ui
 ```
 
+## Usage
+
+Keep the value in a `State` object and update it when the field commits:
+
 ```dart
-import 'package:scrubfield/scrubfield.dart';
 import 'package:material_ui/material_ui.dart';
-```
+import 'package:scrubfield/scrubfield.dart';
 
-In a stateful widget, place the following members in the `State` class. The example uses a `MaterialApp` and a `Scaffold`.
-
-```dart
 double width = 640;
 
 @override
@@ -44,11 +48,16 @@ Widget build(BuildContext context) => ScrubField(
 );
 ```
 
-See the [usage guide](docs/usage.md) for details and limits.
+Here, `unitScales` converts each unit to pixels at 300 dpi, so typing `2 in` commits 600. `25%` resolves against the current width. Dragging the label or pressing Up and Down changes the value by `step`. Shift multiplies the step by ten and Alt divides it by ten. Add `onChanged` to preview the value while the user drags.
 
-## Example
+## More documentation
 
-Run the [example](example/lib/main.dart) from a local checkout.
+- [Usage guide](docs/usage.md): units and percentages, gestures, validation and parser limits.
+- [API reference](https://pub.dev/documentation/scrubfield/latest/)
+
+## Example and development
+
+The [example](example/lib/main.dart) is an image size form with width and opacity fields and a unit selector. Run it from a local checkout:
 
 ```sh
 cd example
